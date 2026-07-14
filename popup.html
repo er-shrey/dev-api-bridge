@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>API Local Forward</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="icons/icon32.png" width="20" height="20" alt="" />
+        <h1>API Local Forward</h1>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="masterEnabled" />
+        <span>Enabled</span>
+      </label>
+    </header>
+
+    <table id="rulesTable">
+      <thead>
+        <tr>
+          <th>On</th>
+          <th>Name</th>
+          <th>Original URL (use * as wildcard)</th>
+          <th>Local URL (matching *)</th>
+          <th>Auth</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rulesBody"></tbody>
+    </table>
+
+    <form id="addForm">
+      <input type="text" id="newName" placeholder="Name (optional)" />
+      <input
+        type="text"
+        id="newOriginal"
+        placeholder="https://api.example.com/v1/orders/*"
+        required
+      />
+      <input
+        type="text"
+        id="newLocal"
+        placeholder="http://localhost:15007/v1/orders/*"
+        required
+      />
+      <button type="submit">Add rule</button>
+    </form>
+
+    <p class="hint">
+      Browsers rewrite <code>Origin</code> to <code>null</code> on any
+      cross-origin redirect, and this can't be undone by the extension —
+      Chrome's CORS check ignores wire-level header rewrites here. Your local
+      server must respond with <code>Access-Control-Allow-Origin: null</code>
+      when it sees <code>Origin: null</code> (add the literal string
+      <code>null</code> to a local-only override of
+      <code>cors.allowed-origins</code> — don't commit that to a shared
+      properties file).
+    </p>
+    <p class="hint">
+      Browsers also strip <code>Authorization</code> on the same redirect —
+      this extension re-adds it itself. <strong>Auth</strong> is auto-captured
+      from the <code>store-secure</code> cookie on any page you're logged into
+      (same source the app itself uses), or double-click it to pin a token
+      manually. <strong>🍪 Sync</strong> mirrors cookies onto the local domain,
+      refreshed automatically every minute.
+    </p>
+
+    <script src="cookieSync.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

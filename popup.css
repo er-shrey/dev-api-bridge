@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  width: 760px;
+  padding: 12px;
+  font-size: 13px;
+  color: #1f2328;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand img {
+  border-radius: 5px;
+  display: block;
+}
+
+h1 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #656d76;
+  border-bottom: 1px solid #d0d7de;
+  padding: 4px 6px;
+}
+
+td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #eaeef2;
+  vertical-align: middle;
+}
+
+.url-cell {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  word-break: break-all;
+  max-width: 220px;
+}
+
+.url-cell input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.auth-cell {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-cell input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.auth-empty {
+  color: #9198a1;
+  font-style: italic;
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.sync-btn {
+  border: 1px solid #d0d7de;
+  background: #f6f8fa;
+  color: #1f2328;
+  font-size: 10px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sync-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.delete-btn {
+  border: none;
+  background: none;
+  color: #cf222e;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.error-cell {
+  color: #cf222e;
+  font-size: 11px;
+  padding: 2px 6px 8px;
+  border-bottom: 1px solid #eaeef2;
+}
+
+#addForm {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#addForm input {
+  padding: 5px 6px;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+#newName {
+  width: 90px;
+}
+
+#newOriginal,
+#newLocal {
+  flex: 1;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 11px;
+}
+
+#addForm button {
+  padding: 5px 10px;
+  border: 1px solid #1f883d;
+  background: #1f883d;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.hint {
+  font-size: 11px;
+  color: #656d76;
+  margin: 4px 0 0;
+}

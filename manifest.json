@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "API Local Forward",
+  "version": "1.0.0",
+  "description": "Redirects specific API calls from a remote environment (e.g. dev2) to a locally running service, for FE/BE integration testing without deploying the BE first.",
+  "permissions": ["declarativeNetRequest", "storage", "cookies", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "API Local Forward",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

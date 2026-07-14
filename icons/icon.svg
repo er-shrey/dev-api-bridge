@@ -1,0 +1,23 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#0EA5A4"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="url(#bg)"/>
+
+  <!-- remote node (top-left) -->
+  <rect x="20" y="22" width="38" height="28" rx="7" fill="#ffffff"/>
+  <rect x="27" y="31" width="24" height="3.5" rx="1.75" fill="#4F46E5" opacity="0.55"/>
+  <rect x="27" y="39" width="16" height="3.5" rx="1.75" fill="#4F46E5" opacity="0.55"/>
+
+  <!-- redirect arrow -->
+  <line x1="55" y1="49" x2="70" y2="70" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="80,84 61,77 68,58" fill="#ffffff"/>
+
+  <!-- local node (bottom-right) -->
+  <rect x="70" y="78" width="38" height="28" rx="7" fill="#ffffff"/>
+  <polyline points="79,96 86,89 91,93 100,84" fill="none" stroke="#0EA5A4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
